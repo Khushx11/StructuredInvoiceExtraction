@@ -35,3 +35,7 @@ supplier and layout grouping before the run. Its correction proxy reports
 incorrect header fields and unmatched rows on both sides. Use it to quantify
 the extraction errors a reviewer would face. Human review time and final
 accuracy still require observed review sessions.
+
+A [small real full-record pilot](real-full-record-pilot.md) manually
+transcribed the missing fields and rows on four original ConfBench PDFs.
+The test covers two suppliers and leaves measured human review time open.
