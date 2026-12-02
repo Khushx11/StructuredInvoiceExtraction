@@ -36,3 +36,22 @@ OCR adapter, then run:
 python -m tools.benchmark --manifest var/full-record-pilot/manifest.json \
   --output var/full-record-pilot/results.json
 ```
+
+## Partial-column table follow-up
+
+The layout extractor now supports tables headed by a description and a line
+amount when quantity or unit-price columns are absent. It preserves nulls
+for absent values and retains the signed amount and its source region. A
+record using this behaviour reports revision 1.1.0 and remains subject to
+review under the existing release policy.
+
+On the same three previously inspected invoices, the revised layout
+extractor predicted eight rows and matched six under the existing rule
+(75% precision and recall, up from zero matches). The six matched line
+amounts were exact. Two predicted rows and two reference rows remained
+unmatched. Header errors stayed at 12 and all three invoices still went
+to review. This rerun measures improvement on the original pilot, which
+has already informed development. It provides no fresh test of supplier
+transfer or measured human review effort.
+
+[Follow-up metrics](../results/real-fcc-partial-table-rerun.json)

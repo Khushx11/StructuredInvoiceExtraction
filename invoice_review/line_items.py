@@ -12,14 +12,20 @@ HEADING = {
 }
 
 
-def columns(row):
+def columns(row, *, partial=False):
     found = {}
     for word in row:
         token = label(word.text)
         for name, aliases in HEADING.items():
             if token in aliases:
                 found[name] = word.box[2]
-    return found if set(found) == set(ITEM) else None
+    if set(found) == set(ITEM):
+        return found
+    # A partial table needs explicit headers on both sides of the row.
+    if partial and {"description", "line_amount"} <= found.keys():
+        if found["description"] < min(x for key, x in found.items() if key != "description"):
+            return found
+    return None
 
 
 def is_footer(row):
@@ -41,22 +47,26 @@ def rules_row(row, page):
 
 def layout_row(row, page, anchors):
     cells = {key: [] for key in ITEM}
+    numeric_columns = [key for key in ITEM[1:] if key in anchors]
     for word in row:
-        key = min(ITEM[1:], key=lambda name: abs(anchors[name] - word.box[2]))
+        key = min(numeric_columns, key=lambda name: abs(anchors[name] - word.box[2]))
         if abs(anchors[key] - word.box[2]) <= .067 and normalise(key, word.text) is not None:
             cells[key].append(word)
         else:
             cells["description"].append(word)
     if not cells["description"] or not any(cells[key] for key in ITEM[1:]):
         return None
+    if len(anchors) < len(ITEM) and not cells["line_amount"]:
+        return None
     return make_item(cells, page)
 
 
 def extract(rows, page, layout, inherited):
     items = []
+    used_partial_table = False
     anchors = inherited if layout else None
     for row in rows:
-        if found := columns(row):
+        if found := columns(row, partial=layout):
             anchors = found
         elif anchors and is_footer(row):
             anchors = None
@@ -64,6 +74,7 @@ def extract(rows, page, layout, inherited):
             item = layout_row(row, page, anchors) if layout else rules_row(row, page)
             if item:
                 items.append(item)
-    return items, anchors
+                used_partial_table |= len(anchors) < len(ITEM)
+    return items, anchors, used_partial_table
 
 

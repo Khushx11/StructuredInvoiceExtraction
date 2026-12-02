@@ -1,0 +1,596 @@
+{
+  "kind": "real",
+  "ocr_engines": [
+    "apple-vision/macos-27.2.1/accurate/en-US+en-GB",
+    "poppler-embedded-text"
+  ],
+  "cohort_templates": {
+    "dev": [
+      "cox-media"
+    ],
+    "test": [
+      "onmedia",
+      "sinclair-wtte"
+    ],
+    "stress": []
+  },
+  "methods": {
+    "rules": {
+      "model": "ocr-rules/1.0.0",
+      "observed_model_revisions": [
+        "ocr-rules/1.0.0"
+      ],
+      "selected_threshold": 1.01,
+      "metrics": {
+        "dev": {
+          "invoices": 1,
+          "fully_correct": 0,
+          "header_exact_match": {
+            "supplier_name": 0.0,
+            "invoice_number": 0.0,
+            "invoice_date": 0.0,
+            "currency": 0.0,
+            "subtotal": 0.0,
+            "tax": 1.0,
+            "discount": 1.0,
+            "total": 0.0
+          },
+          "correction_proxy": {
+            "header_fields_to_correct": 6,
+            "unmatched_extracted_rows": 0,
+            "unmatched_reference_rows": 3
+          },
+          "header_failures": {
+            "supplier_name": 1,
+            "invoice_number": 1,
+            "invoice_date": 1,
+            "currency": 1,
+            "subtotal": 1,
+            "tax": 0,
+            "discount": 0,
+            "total": 1
+          },
+          "line_rows": {
+            "matches": 0,
+            "predicted": 0,
+            "expected": 3,
+            "precision": null,
+            "recall": 0.0
+          },
+          "numeric_error": {},
+          "reconciliation_failure_rate": 0.0,
+          "reconciliation_unavailable_rate": 1.0,
+          "p95_processing_seconds": 0.534339584002737
+        },
+        "test": {
+          "invoices": 3,
+          "fully_correct": 0,
+          "header_exact_match": {
+            "supplier_name": 0.0,
+            "invoice_number": 0.0,
+            "invoice_date": 0.0,
+            "currency": 0.0,
+            "subtotal": 0.6666666666666666,
+            "tax": 1.0,
+            "discount": 1.0,
+            "total": 0.6666666666666666
+          },
+          "correction_proxy": {
+            "header_fields_to_correct": 14,
+            "unmatched_extracted_rows": 0,
+            "unmatched_reference_rows": 8
+          },
+          "header_failures": {
+            "supplier_name": 3,
+            "invoice_number": 3,
+            "invoice_date": 3,
+            "currency": 3,
+            "subtotal": 1,
+            "tax": 0,
+            "discount": 0,
+            "total": 1
+          },
+          "line_rows": {
+            "matches": 0,
+            "predicted": 0,
+            "expected": 8,
+            "precision": null,
+            "recall": 0.0
+          },
+          "numeric_error": {
+            "subtotal": {
+              "mae": 0.0,
+              "pairs": 2
+            },
+            "total": {
+              "mae": 0.0,
+              "pairs": 2
+            }
+          },
+          "reconciliation_failure_rate": 0.0,
+          "reconciliation_unavailable_rate": 1.0,
+          "p95_processing_seconds": 0.2283504999941215
+        }
+      },
+      "operating_points": {
+        "dev": {
+          "threshold": 1.01,
+          "total": 1,
+          "accepted": 0,
+          "wrong_accepted": 0,
+          "coverage": 0.0,
+          "routed_to_review": 1.0,
+          "accepted_error": null
+        },
+        "test": {
+          "threshold": 1.01,
+          "total": 3,
+          "accepted": 0,
+          "wrong_accepted": 0,
+          "coverage": 0.0,
+          "routed_to_review": 1.0,
+          "accepted_error": null
+        }
+      },
+      "coverage_error_curve": {
+        "dev": [
+          {
+            "threshold": 0.5,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.65,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.75,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.85,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.9,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.95,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.98,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 1.0,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 1.01,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          }
+        ],
+        "test": [
+          {
+            "threshold": 0.5,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.65,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.75,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.85,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.9,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.95,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.98,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 1.0,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 1.01,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          }
+        ]
+      }
+    },
+    "layout": {
+      "model": "ocr-spatial-columns/1.0.0",
+      "observed_model_revisions": [
+        "ocr-spatial-columns/1.0.0",
+        "ocr-spatial-columns/1.1.0"
+      ],
+      "selected_threshold": 1.01,
+      "metrics": {
+        "dev": {
+          "invoices": 1,
+          "fully_correct": 0,
+          "header_exact_match": {
+            "supplier_name": 0.0,
+            "invoice_number": 0.0,
+            "invoice_date": 0.0,
+            "currency": 0.0,
+            "subtotal": 0.0,
+            "tax": 1.0,
+            "discount": 1.0,
+            "total": 0.0
+          },
+          "correction_proxy": {
+            "header_fields_to_correct": 6,
+            "unmatched_extracted_rows": 0,
+            "unmatched_reference_rows": 3
+          },
+          "header_failures": {
+            "supplier_name": 1,
+            "invoice_number": 1,
+            "invoice_date": 1,
+            "currency": 1,
+            "subtotal": 1,
+            "tax": 0,
+            "discount": 0,
+            "total": 1
+          },
+          "line_rows": {
+            "matches": 0,
+            "predicted": 0,
+            "expected": 3,
+            "precision": null,
+            "recall": 0.0
+          },
+          "numeric_error": {},
+          "reconciliation_failure_rate": 0.0,
+          "reconciliation_unavailable_rate": 1.0,
+          "p95_processing_seconds": 0.5348799590137787
+        },
+        "test": {
+          "invoices": 3,
+          "fully_correct": 0,
+          "header_exact_match": {
+            "supplier_name": 0.0,
+            "invoice_number": 0.6666666666666666,
+            "invoice_date": 0.0,
+            "currency": 0.0,
+            "subtotal": 0.6666666666666666,
+            "tax": 1.0,
+            "discount": 1.0,
+            "total": 0.6666666666666666
+          },
+          "correction_proxy": {
+            "header_fields_to_correct": 12,
+            "unmatched_extracted_rows": 2,
+            "unmatched_reference_rows": 2
+          },
+          "header_failures": {
+            "supplier_name": 3,
+            "invoice_number": 1,
+            "invoice_date": 3,
+            "currency": 3,
+            "subtotal": 1,
+            "tax": 0,
+            "discount": 0,
+            "total": 1
+          },
+          "line_rows": {
+            "matches": 6,
+            "predicted": 8,
+            "expected": 8,
+            "precision": 0.75,
+            "recall": 0.75
+          },
+          "numeric_error": {
+            "subtotal": {
+              "mae": 0.0,
+              "pairs": 2
+            },
+            "total": {
+              "mae": 850.0,
+              "pairs": 3
+            },
+            "line_amount": {
+              "mae": 0.0,
+              "pairs": 6
+            }
+          },
+          "reconciliation_failure_rate": 0.6666666666666666,
+          "reconciliation_unavailable_rate": 1.0,
+          "p95_processing_seconds": 0.22855737496865913
+        }
+      },
+      "operating_points": {
+        "dev": {
+          "threshold": 1.01,
+          "total": 1,
+          "accepted": 0,
+          "wrong_accepted": 0,
+          "coverage": 0.0,
+          "routed_to_review": 1.0,
+          "accepted_error": null
+        },
+        "test": {
+          "threshold": 1.01,
+          "total": 3,
+          "accepted": 0,
+          "wrong_accepted": 0,
+          "coverage": 0.0,
+          "routed_to_review": 1.0,
+          "accepted_error": null
+        }
+      },
+      "coverage_error_curve": {
+        "dev": [
+          {
+            "threshold": 0.5,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.65,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.75,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.85,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.9,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.95,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.98,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 1.0,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 1.01,
+            "total": 1,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          }
+        ],
+        "test": [
+          {
+            "threshold": 0.5,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.65,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.75,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.85,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.9,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.95,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 0.98,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 1.0,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          },
+          {
+            "threshold": 1.01,
+            "total": 3,
+            "accepted": 0,
+            "wrong_accepted": 0,
+            "coverage": 0.0,
+            "routed_to_review": 1.0,
+            "accepted_error": null
+          }
+        ]
+      }
+    }
+  }
+}

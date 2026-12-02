@@ -26,3 +26,19 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(line["evidence"]["box"][0], .87)
         self.assertIsNone(record["header"]["tax"]["evidence"])
 
+
+    def test_partial_table_preserves_missing_columns_and_signed_amount_evidence(self):
+        page = SimpleNamespace(number=2, engine="fixture", words=tokens([
+            ("Description", .05, .30), ("Amount", .87, .30),
+            ("Commission", .05, .34), ("-6.00", .87, .34),
+            ("Total", .05, .38), ("-6.00", .87, .38),
+            ("Payment", .05, .42), ("-6.00", .87, .42),
+        ]))
+        record = extract([page])
+        self.assertEqual(record["model"], "ocr-spatial-columns/1.1.0")
+        line, = record["line_items"]
+        self.assertIsNone(line["quantity"]["value"])
+        self.assertIsNone(line["unit_price"]["evidence"])
+        self.assertEqual(line["line_amount"]["value"], "-6.00")
+        self.assertEqual(line["line_amount"]["evidence"]["page"], 2)
+        self.assertEqual(extract([page], "rules")["line_items"], [])

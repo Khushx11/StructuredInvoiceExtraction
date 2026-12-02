@@ -49,6 +49,7 @@ def evaluate(root, manifest):
     if known_kinds == {"real"}:
         validate_real_documents(root, manifest)
     engines = set()
+    revisions = {method: set() for method in MODELS}
     for truth in manifest:
         with TemporaryDirectory() as temp:
             started = perf_counter()
@@ -58,6 +59,7 @@ def evaluate(root, manifest):
             for method in MODELS:
                 started = perf_counter()
                 result = extract(pages, method)
+                revisions[method].add(result["model"])
                 elapsed_method = elapsed + perf_counter() - started
                 records[method][truth["split"]].append(assess(result, truth, elapsed_method))
     methods = {}
@@ -65,7 +67,8 @@ def evaluate(root, manifest):
         threshold = select_threshold(batches["dev"])
         all_points = {split: [operating_point(rows, t) for t in THRESHOLDS]
                       for split, rows in batches.items() if rows}
-        methods[method] = {"model": MODELS[method], "selected_threshold": threshold,
+        methods[method] = {"model": MODELS[method], "observed_model_revisions": sorted(revisions[method]),
+                           "selected_threshold": threshold,
                            "metrics": {split: summarise(rows) for split, rows in batches.items() if rows},
                            "operating_points": {split: next(p for p in points if p["threshold"] == threshold)
                                                 for split, points in all_points.items()},
