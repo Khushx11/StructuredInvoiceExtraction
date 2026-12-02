@@ -1,5 +1,6 @@
 """Measure extraction and automation policy on template-disjoint invoice cohorts."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -7,9 +8,31 @@ from time import perf_counter
 
 from invoice_review.documents import load_pages
 from invoice_review.extract import MODELS, extract
+from invoice_review.schema import HEADER, ITEM
 from invoice_review.policy import THRESHOLDS, operating_point, select_threshold
 from .scoring import assess, summarise
 from .synthetic import generate
+
+
+def validate_real_documents(root, manifest):
+    """Check annotation shape and prevent byte-identical input across cohorts."""
+    root = root.resolve()
+    originals = {}
+    for truth in manifest:
+        identifier = truth["id"]
+        if not isinstance(truth["header"], dict) or set(truth["header"]) != set(HEADER):
+            raise ValueError(f"Incomplete header annotation for {identifier}")
+        items = truth["line_items"]
+        if not isinstance(items, list) or any(not isinstance(item, dict) or set(item) != set(ITEM) for item in items):
+            raise ValueError(f"Incomplete line-item annotation for {identifier}")
+        path = (root / truth["path"]).resolve()
+        if not path.is_relative_to(root):
+            raise ValueError(f"Document must be under the manifest directory: {identifier}")
+        with path.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        if digest in originals:
+            raise ValueError(f"Duplicate document bytes: {originals[digest]} and {identifier}")
+        originals[digest] = identifier
 
 
 def evaluate(root, manifest):
@@ -23,6 +46,8 @@ def evaluate(root, manifest):
     known_kinds = {row["kind"] for row in manifest}
     if known_kinds not in ({"synthetic"}, {"real"}):
         raise ValueError("Run real and synthetic documents separately.")
+    if known_kinds == {"real"}:
+        validate_real_documents(root, manifest)
     engines = set()
     for truth in manifest:
         with TemporaryDirectory() as temp:
