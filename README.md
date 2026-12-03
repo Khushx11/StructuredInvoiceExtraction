@@ -1,6 +1,6 @@
 # Structured Invoice Extraction and Review
 
-Portfolio by [Khush Bhavin Maru](https://github.com/Khushx11) · Adelaide University MAAIM.
+Portfolio by [Khush Bhavin Maru](https://github.com/Khushx11) · Adelaide University (Australia) MAAIM.
 
 **Project timeline:** **2026 portfolio project** focused on document extraction and human review.
 
