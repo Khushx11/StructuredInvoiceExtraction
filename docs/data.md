@@ -17,3 +17,25 @@ Use permission-cleared English invoices with independently verified header value
 2. Freeze the review threshold on development data. On untouched test suppliers, report invoice accuracy, line-item precision and recall, accepted errors, review fraction and p95 processing time. Keep degraded scans in a separate paired stress analysis. Report uncertainty at the supplier level where the sample allows.
 3. Ask reviewers to correct and approve invoices using the workspace. Capture active review seconds, corrections per invoice, unresolved flags and final accuracy against independently adjudicated labels. Check exported records with the schema. Use a manual-entry comparison if claiming time saved.
 4. Publish aggregate results, sample sizes and protocol deviations. Actual review time and full-record accuracy on real invoices are pending access to labelled documents and a reviewer study.
+
+### Source eligibility check
+
+The local RealKIE-FCC-Verified snapshot has 75 originals and 4,237 reference
+rows. ConfBench has 1,346 records, including 75 originals and noisy variants.
+Both supply broadcast-advertising fields such as Agency, Advertiser, GrossTotal
+and NetAmountDue. Their row labels describe the ad, date range, days and rate.
+Invoice number, invoice date, currency and the application's complete line-item
+schema are unavailable in those annotations. Keep the measured amount benchmark
+separate from full-record evaluation. ConfBench variants do not add independent
+suppliers.
+
+The real-manifest runner checks complete header and line-item key sets and rejects
+byte-identical files. Related scans and degraded derivatives still require
+supplier and layout grouping before the run. Its correction proxy reports
+incorrect header fields and unmatched rows on both sides. Use it to quantify
+the extraction errors a reviewer would face. Human review time and final
+accuracy still require observed review sessions.
+
+A [small real full-record pilot](real-full-record-pilot.md) manually
+transcribed the missing fields and rows on four original ConfBench PDFs.
+The test covers two suppliers and leaves measured human review time open.

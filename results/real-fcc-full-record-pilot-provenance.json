@@ -1,0 +1,31 @@
+{
+  "dataset": "Amazon ConfBench, original FCC documents",
+  "source": "https://huggingface.co/datasets/amazon/ConfBench",
+  "annotation": "One visual transcription pass before model outputs. Only aggregate metrics are published.",
+  "documents": [
+    {
+      "id": "8ecb95435a6eeb3dd384d6eb2f007c3c",
+      "split": "dev",
+      "template": "cox-media",
+      "sha256": "34977cccacee41664c94e03049f20f5f303584773acecb0c660168b9c6b7b2b0"
+    },
+    {
+      "id": "08e2649c3291ee569a116260d46e9866",
+      "split": "test",
+      "template": "onmedia",
+      "sha256": "b38a27d01c8eda8e092ce8a7157f044e1cf2640ff9fffc14de8435e3c5138c6e"
+    },
+    {
+      "id": "7ec895784100dd7287978ab5cac9f283",
+      "split": "test",
+      "template": "onmedia",
+      "sha256": "75768b260f42639968dc9e905bc77092c442a739f7ca1c2d53e72b00542556c0"
+    },
+    {
+      "id": "03f65053aea282ad8d5e759a9f18bdbb",
+      "split": "test",
+      "template": "sinclair-wtte",
+      "sha256": "4d46f59424a3ed786db634db058ae0ce3bf553f546d61b930c86675155af6130"
+    }
+  ]
+}

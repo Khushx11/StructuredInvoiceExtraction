@@ -14,7 +14,9 @@ def extract(pages, method="layout"):
     for page in pages:
         rows = visual_rows(page.words)
         extract_headers(rows, page.number, record["header"], layout)
-        items, columns = extract_items(rows, page.number, layout, columns)
+        items, columns, used_partial_table = extract_items(rows, page.number, layout, columns)
         record["line_items"].extend(items)
+        if used_partial_table:
+            record["model"] = "ocr-spatial-columns/1.1.0"
     return record
 

@@ -1,0 +1,41 @@
+{
+  "protocol": "Reference-guided production review replay with exact rows retained and unmatched rows replaced",
+  "methods": {
+    "rules": {
+      "observed_model_revisions": [
+        "ocr-rules/1.0.0"
+      ],
+      "reference_guided_test_review": {
+        "records": 3,
+        "actions": {
+          "correct": 30,
+          "add_row": 8,
+          "approve": 3
+        },
+        "correct_after_review": 3,
+        "original_preserved": 3,
+        "csv_matches_approved": 3,
+        "approvals_with_flags": 3
+      }
+    },
+    "layout": {
+      "observed_model_revisions": [
+        "ocr-spatial-columns/1.0.0",
+        "ocr-spatial-columns/1.1.0"
+      ],
+      "reference_guided_test_review": {
+        "records": 3,
+        "actions": {
+          "correct": 16,
+          "remove_row": 2,
+          "approve": 3,
+          "add_row": 2
+        },
+        "correct_after_review": 3,
+        "original_preserved": 3,
+        "csv_matches_approved": 3,
+        "approvals_with_flags": 3
+      }
+    }
+  }
+}

@@ -70,6 +70,11 @@ def summarise(rows):
     times = sorted(row["seconds"] for row in rows)
     return {"invoices": count, "fully_correct": sum(row["correct"] for row in rows),
             "header_exact_match": {key: sum(row["header_exact"][key] for row in rows) / count for key in HEADER},
+            "correction_proxy": {
+                "header_fields_to_correct": sum(sum(not found for found in row["header_exact"].values()) for row in rows),
+                "unmatched_extracted_rows": predicted - tp,
+                "unmatched_reference_rows": expected - tp,
+            },
             "header_failures": {key: sum(not row["header_exact"][key] for row in rows) for key in HEADER},
             "line_rows": {"matches": tp, "predicted": predicted, "expected": expected,
                           "precision": tp / predicted if predicted else None,
