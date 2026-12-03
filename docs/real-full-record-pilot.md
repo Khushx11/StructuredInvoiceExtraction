@@ -55,3 +55,20 @@ has already informed development. It provides no fresh test of supplier
 transfer or measured human review effort.
 
 [Follow-up metrics](../results/real-fcc-partial-table-rerun.json)
+
+## Review and export replay
+
+Run the benchmark with `--review-replay` to apply the reference values
+through the same correction, row editing, approval and export functions as
+the web application. The replay retains exact rows and replaces unmatched
+rows. It counts field edits, row additions and deletions, and approvals.
+
+On the three pilot invoices, rules required 38 edits and row actions;
+layout required 20. Both reached three correct approved records. Each
+JSON export retained its original extraction, and each CSV matched its
+approved line items. All approvals retained review flags with an audit
+note. The replay uses known answers, and its action count depends on
+the replacement strategy. It measures neither human accuracy nor human
+review time.
+
+[Review replay results](../results/real-fcc-review-replay.json)

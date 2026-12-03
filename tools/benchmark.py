@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
@@ -10,6 +11,7 @@ from invoice_review.documents import load_pages
 from invoice_review.extract import MODELS, extract
 from invoice_review.schema import HEADER, ITEM
 from invoice_review.policy import THRESHOLDS, operating_point, select_threshold
+from .review_replay import replay
 from .scoring import assess, summarise
 from .synthetic import generate
 
@@ -35,7 +37,7 @@ def validate_real_documents(root, manifest):
         originals[digest] = identifier
 
 
-def evaluate(root, manifest):
+def evaluate(root, manifest, *, review_replay=False):
     groups = {split: {row["template"] for row in manifest if row["split"] == split}
               for split in ("dev", "test", "stress")}
     if not groups["dev"] or not groups["test"] or groups["dev"] & (groups["test"] | groups["stress"]):
@@ -48,6 +50,7 @@ def evaluate(root, manifest):
         raise ValueError("Run real and synthetic documents separately.")
     if known_kinds == {"real"}:
         validate_real_documents(root, manifest)
+    replays = {method: [] for method in MODELS}
     engines = set()
     revisions = {method: set() for method in MODELS}
     for truth in manifest:
@@ -62,6 +65,8 @@ def evaluate(root, manifest):
                 revisions[method].add(result["model"])
                 elapsed_method = elapsed + perf_counter() - started
                 records[method][truth["split"]].append(assess(result, truth, elapsed_method))
+                if review_replay and truth["split"] == "test":
+                    replays[method].append(replay(result, truth))
     methods = {}
     for method, batches in records.items():
         threshold = select_threshold(batches["dev"])
@@ -73,6 +78,19 @@ def evaluate(root, manifest):
                            "operating_points": {split: next(p for p in points if p["threshold"] == threshold)
                                                 for split, points in all_points.items()},
                            "coverage_error_curve": all_points}
+        if review_replay:
+            runs = replays[method]
+            actions = Counter()
+            for run in runs:
+                actions.update(run["actions"])
+            methods[method]["reference_guided_test_review"] = {
+                "records": len(runs),
+                "actions": dict(actions),
+                "correct_after_review": sum(run["correct"] for run in runs),
+                "original_preserved": sum(run["original_preserved"] for run in runs),
+                "csv_matches_approved": sum(run["csv_matches_approved"] for run in runs),
+                "approvals_with_flags": sum(run["approval_with_flags"] for run in runs),
+            }
     return {"kind": next(iter(known_kinds)), "ocr_engines": sorted(engines),
             "cohort_templates": {key: sorted(values) for key, values in groups.items()}, "methods": methods}
 
@@ -82,13 +100,15 @@ def main():
     parser.add_argument("--manifest", type=Path, help="Permission-cleared external manifest, with local relative paths")
     parser.add_argument("--output", type=Path, default=Path("results/synthetic.json"))
     parser.add_argument("--per-template", type=int, default=4)
+    parser.add_argument("--review-replay", action="store_true", help="Replay reference-guided test edits")
     args = parser.parse_args()
     if args.manifest:
-        report = evaluate(args.manifest.parent, json.loads(args.manifest.read_text()))
+        report = evaluate(args.manifest.parent, json.loads(args.manifest.read_text()),
+                          review_replay=args.review_replay)
     else:
         with TemporaryDirectory() as temp:
             root = Path(temp)
-            report = evaluate(root, generate(root, args.per_template))
+            report = evaluate(root, generate(root, args.per_template), review_replay=args.review_replay)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print(f"Measured {report['kind']} results in {args.output}")
