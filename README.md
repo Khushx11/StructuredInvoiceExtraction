@@ -1,7 +1,7 @@
 # Structured Invoice Extraction and Review
 
 <!-- hosted-project-site -->
-[Open the hosted project preview](https://khushx11.github.io/StructuredInvoiceExtraction/) · GitHub Pages
+[Open the hosted project preview](https://khushx11-invoice-extraction.vercel.app/) · Vercel
 <!-- /hosted-project-site -->
 
 Portfolio by [Khush Bhavin Maru](https://github.com/Khushx11) · Adelaide University (Australia) MAAIM.
