@@ -54,21 +54,52 @@ function find(path) {
   return group === "header" ? active.current.header[a] : active.current.line_items[Number(a)]?.[b];
 }
 
+const rejectedFields = new Set();
+
+function updateApproval() {
+  el("approve").disabled = pending || rejectedFields.size > 0;
+  el("keep-saved").hidden = !rejectedFields.size;
+  el("keep-saved").textContent = "Keep saved values for " +
+    [...rejectedFields].map(pathName).join(", ");
+}
+el("keep-saved").onclick = () => {
+  if (pending) return;
+  rejectedFields.clear();
+  el("review-message").textContent = "Saved values retained.";
+  updateApproval();
+};
+
 async function mutate(operation, data = {}) {
   if (pending) return;
+  if (rejectedFields.size && operation !== "correct") {
+    el("review-message").textContent = "Correct the rejected fields or confirm their saved values first.";
+    return;
+  }
   pending = true;
+  el("workspace").inert = true;
+  el("process").disabled = true;
+  updateApproval();
   el("review-message").textContent = "";
   try {
     active = await request(endpoint(), {method: "POST", headers: {"Content-Type": "application/json"},
       body: JSON.stringify({operation, revision: active.revision, ...data})});
+    if (operation === "correct") rejectedFields.delete(data.path);
     if (operation === "remove_row") focused = null;
     render();
     el("review-message").textContent = operation === "correct" ? "Correction saved." :
       operation === "approve" ? "Approved. JSON and CSV are ready to export." : "Line items updated.";
   } catch (error) {
-    el("review-message").textContent = error.message;
+    if (operation === "correct") {
+      rejectedFields.add(data.path);
+      render();
+      el("review-message").textContent = pathName(data.path) + " was not saved. " +
+        error.message + " The saved value is shown. Correct it or confirm it before approval.";
+    } else el("review-message").textContent = error.message;
   } finally {
     pending = false;
+    el("workspace").inert = false;
+    el("process").disabled = false;
+    updateApproval();
   }
 }
 
@@ -175,15 +206,22 @@ el("add").onclick = () => mutate("add_row");
 el("approve").onclick = () => mutate("approve", {note: el("note").value});
 el("upload").addEventListener("submit", async event => {
   event.preventDefault();
+  if (pending || el("process").disabled) return;
   const file = el("file").files[0];
   if (!file) return;
   el("process").disabled = true;
+  el("workspace").inert = true;
+  el("workspace").hidden = true;
+  if (el("example")) el("example").disabled = true;
+  el("file").disabled = el("method").disabled = el("enhance-scan").disabled = true;
   el("message").textContent = "Reading document and extracting fields…";
   try {
     active = await request("/api/invoices?method=" + encodeURIComponent(el("method").value)
       + (el("enhance-scan").checked ? "&enhance=1" : ""), {
       method: "POST", headers: {"X-Invoice-Filename": encodeURIComponent(file.name)}, body: file,
     });
+    rejectedFields.clear();
+    updateApproval();
     page = 1;
     focused = null;
     el("note").value = "";
@@ -191,8 +229,12 @@ el("upload").addEventListener("submit", async event => {
     el("message").textContent = "";
     render();
   } catch (error) {
-    el("message").textContent = error.message;
+    el("message").textContent = error.message + (active ? " Still reviewing " + active.source.filename + "." : "");
   } finally {
+    el("workspace").inert = false;
+    el("workspace").hidden = !active;
+    if (el("example")) el("example").disabled = false;
+    el("file").disabled = el("method").disabled = el("enhance-scan").disabled = false;
     el("process").disabled = false;
   }
 });

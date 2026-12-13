@@ -19,8 +19,13 @@ try{
  const result=run({method:'layout',name:'example.png',digest:createHash('sha256').update(image).digest('hex'),pages:[{number:1,engine:'Tesseract.js 6 English',words,width:1280,height:1440,image:'page-1.png',rotation:0,blank:false,low_resolution:false}]});
  console.log(data.text,JSON.stringify(result.document.current.header.total),result.document.current.line_items.length);
  assert.equal(result.document.status,'review'); assert.equal(result.document.current.header.total.value,'66.00'); assert.equal(result.document.current.line_items.length,2);
+ const invalid=run({operation:'correct',path:'header.total',value:'invalid',revision:0});
+ assert(invalid.error);
+ assert(!invalid.exports);
  const edited=run({operation:'correct',path:'header.invoice_number',value:'CP-2026-146',revision:0});
  assert.equal(edited.document.revision,1);
+ assert.equal(edited.document.current.header.total.value,'66.00');
+ assert(run({operation:'approve',note:'stale revision',revision:0}).error);
  const approved=run({operation:'approve',note:'Reviewed fictional test invoice',revision:1});
  assert.equal(JSON.parse(approved.exports.json).status,'approved');
  assert(approved.exports.csv.includes('Notebook,2,15.00,30.00'));

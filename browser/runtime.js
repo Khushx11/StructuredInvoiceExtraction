@@ -61,10 +61,17 @@ async function request(url,options){
   return {id:result.document.source.sha256,...result.document};
 }
 el('example').onclick=async()=>{
+  if(pending || el('process').disabled || el('example').disabled)return;
+  el('example').disabled=true;
+  el('workspace').inert=true;
+  el('file').disabled=true;
+  el('process').disabled=true;
   try{
     const response=await fetch('/example.png');
     if(!response.ok)throw Error('Example unavailable.');
     example=new File([await response.blob()],'Cedar-Paper.png',{type:'image/png'});
+    el('process').disabled=false;
+    el('file').value='';
     el('upload').dispatchEvent(new Event('submit',{cancelable:true}));
-  }catch(e){message(e.message)}
+  }catch(e){message(e.message);el("example").disabled=false;el("process").disabled=false}
 };

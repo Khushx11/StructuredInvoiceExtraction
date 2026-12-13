@@ -28,6 +28,4 @@ write(target+'app.js',ui.slice(0,ui.indexOf('async function request'))+text('bro
       el(kind).download = "invoice-"+active.source.sha256.slice(0,8)+"."+kind;
       el(kind).href = URL.createObjectURL(new Blob([exportsReady[kind]],{type:kind==="csv"?"text/csv":"application/json"}));
     }`)
- .replace('const file = el("file").files[0];','const file = example || el("file").files[0]; example=null;')
- .replace('el("process").disabled = true;', 'el("workspace").hidden=true; el("example").disabled=true; el("process").disabled = true;')
- .replace('el("process").disabled = false;', 'el("example").disabled=false; el("process").disabled = false; if(active) el("workspace").hidden=false;'));
+ .replace('const file = el("file").files[0];','const file = example || el("file").files[0]; example=null;'));
