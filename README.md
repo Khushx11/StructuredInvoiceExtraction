@@ -1,8 +1,12 @@
 # Structured Invoice Extraction and Review
 
 <!-- hosted-project-site -->
-[Open the hosted project preview](https://khushx11-invoice-extraction.vercel.app/) · Vercel
+[Extract and review an invoice](https://khushx11-invoice-extraction.vercel.app/) · Vercel
 <!-- /hosted-project-site -->
+
+The browser edition uses English Tesseract.js, PDF.js and the Python review engine via Pyodide. Try the fictional example or select a PNG, JPEG or PDF up to 15 MiB and eight pages. Review highlighted evidence, correct fields, approve, then download JSON and CSV before refreshing. Scans and edits stay in the tab. For persistent cases and the native OCR pipeline use the local workflow below.
+
+Build and test with `npm ci && node browser/build.mjs && node browser/verify.mjs`.
 
 Portfolio by [Khush Bhavin Maru](https://github.com/Khushx11) · Adelaide University (Australia) MAAIM.
 

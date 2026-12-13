@@ -18,7 +18,7 @@ def columns(row):
         token = label(word.text)
         for name, aliases in HEADING.items():
             if token in aliases:
-                found[name] = word.box[2]
+                found[name] = (word.box[0], word.box[2])
     return found if set(found) == set(ITEM) else None
 
 
@@ -42,8 +42,11 @@ def rules_row(row, page):
 def layout_row(row, page, anchors):
     cells = {key: [] for key in ITEM}
     for word in row:
-        key = min(ITEM[1:], key=lambda name: abs(anchors[name] - word.box[2]))
-        if abs(anchors[key] - word.box[2]) <= .067 and normalise(key, word.text) is not None:
+        # Numeric entries can align to either edge of a wide column label.
+        distances = {name: min(abs(anchors[name][0] - word.box[0]),
+                               abs(anchors[name][1] - word.box[2])) for name in ITEM[1:]}
+        key = min(distances, key=distances.get)
+        if distances[key] <= .067 and normalise(key, word.text) is not None:
             cells[key].append(word)
         else:
             cells["description"].append(word)

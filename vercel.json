@@ -1,0 +1,1 @@
+{"framework":null,"installCommand":"npm ci --ignore-scripts --no-audit --no-fund","buildCommand":"node browser/build.mjs","outputDirectory":"build"}
